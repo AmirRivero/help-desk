@@ -1,5 +1,13 @@
-Instala las dependencias
-pip install -r requirements.txt
+# Help Desk - Proyecto Flask
 
-Ejecuta la aplicación
-python run.py
+## Requisitos
+
+- Python 3.13
+- pip (gestor de paquetes de Python)
+
+## Instalación
+
+1. Instala las dependencias del proyecto:
+
+```bash
+pip install -r requirements.txt
