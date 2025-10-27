@@ -1,0 +1,310 @@
+{% extends "layaout.html" %}
+
+{% block content %}
+<div class="container-fluid p-0">
+	<h1 class="h3 mb-4">Gestión de Inventario</h1>
+
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+	{% with messages = get_flashed_messages(with_categories=true) %}
+		{% for category, message in messages %}
+			<script>
+				Swal.fire({
+					icon: "{{ 'success' if category == 'success' else 'warning' if category == 'warning' else 'error' }}",
+					title: "{{ message }}",
+					showConfirmButton: false,
+					timer: 2500
+				});
+			</script>
+		{% endfor %}
+	{% endwith %}
+
+	<!-- Actualizar producto existente -->
+	<div class="card shadow-sm rounded-4 mb-4 border-0">
+		<div class="card-header bg-light border-bottom-0 rounded-top-4">
+			<h5 class="mb-0 fw-semibold text-primary">📦 Actualizar Producto Existente</h5>
+		</div>
+		<div class="card-body">
+			<form method="POST" action="{{ url_for('producto.actualizar_producto') }}">
+				<div class="row g-3 align-items-end">
+					<div class="col-md-6">
+						<label for="sku_existente" class="form-label fw-bold">Producto Existente</label>
+						<select id="sku_existente" name="sku_existente" class="form-select shadow-sm" required>
+							<option disabled selected>Seleccione un producto</option>
+							{% for sku, descripcion in productos_descripciones %}
+								<option value="{{ sku }}">{{ descripcion }}</option>
+							{% endfor %}
+						</select>
+					</div>
+					<div class="col-md-3">
+						<label for="nuevo_oh_actualizar" class="form-label fw-bold">Nuevo OH</label>
+						<input id="nuevo_oh_actualizar" type="number" name="nuevo_oh_actualizar" class="form-control shadow-sm" value="0" min="0">
+					</div>
+					<div class="col-md-3 d-grid">
+						<button class="btn btn-warning fw-bold shadow-sm" type="submit">
+							<i class="bi bi-arrow-repeat me-1"></i>Actualizar
+						</button>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<!-- Agregar nueva marca -->
+	<div class="card shadow-sm rounded-4 mb-4 border-0">
+		<div class="card-header bg-light border-bottom-0 rounded-top-4">
+			<h6 class="mb-0 fw-semibold text-success">➕ Agregar Nueva Marca</h6>
+		</div>
+		<div class="card-body">
+			<form action="{{ url_for('producto.agregar_marca') }}" method="POST" class="row g-2 align-items-end">
+				<div class="col-md-9">
+					<label for="nueva_marca" class="form-label fw-bold">Nombre de la Marca</label>
+					<input id="nueva_marca" name="nueva_marca" class="form-control shadow-sm" placeholder="Ej. Nike" required>
+				</div>
+				<div class="col-md-3 d-grid">
+					<button class="btn btn-success fw-bold shadow-sm" type="submit">
+						<i class="bi bi-plus-circle me-1"></i>Agregar Marca
+					</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<!-- Agregar nuevo proveedor -->
+	<div class="card shadow-sm rounded-4 mb-4 border-0">
+		<div class="card-header bg-light border-bottom-0 rounded-top-4">
+			<h6 class="mb-0 fw-semibold text-primary">➕ Agregar Nuevo Proveedor</h6>
+		</div>
+		<div class="card-body">
+			<form action="{{ url_for('producto.agregar_proveedor') }}" method="POST" class="row g-2 align-items-end">
+				<div class="col-md-9">
+					<label for="nuevo_proveedor" class="form-label fw-bold">Nombre del Proveedor</label>
+					<input id="nuevo_proveedor" name="nuevo_proveedor" class="form-control shadow-sm" placeholder="Ej. Distribuidora XYZ" required>
+				</div>
+				<div class="col-md-3 d-grid">
+					<button class="btn btn-primary fw-bold shadow-sm" type="submit">
+						<i class="bi bi-plus-circle me-1"></i>Agregar Proveedor
+					</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<div class="card shadow-sm rounded-4 mb-4 border-0">
+		<div class="card-header bg-light rounded-top-4">
+			<h5 class="mb-0 text-primary fw-semibold">📋 Registrar Nuevo Producto</h5>
+		</div>
+		<div class="card-body">
+			<form method="POST" action="{{ url_for('producto.index') }}" id="formProducto">
+				<div class="row mb-3 align-items-end">
+					<div class="col-md-9">
+						<label for="descripcion" class="form-label fw-bold">Descripción</label>
+						<input name="descripcion" id="descripcion" class="form-control" required>
+						<div class="invalid-feedback">Ya existe un producto con esa descripción.</div>
+						<div class="valid-feedback">Descripción válida.</div>
+					</div>
+					<div class="col-md-3 d-grid">
+						<button type="button" class="btn btn-outline-primary" id="validarDescripcion">
+							<i class="bi bi-search"></i> Validar
+						</button>
+					</div>
+				</div>
+
+				<div class="row mb-3">
+					<div class="col-md-6">
+						<label for="sku" class="form-label fw-bold">SKU</label>
+						<div class="input-group">
+							<input name="sku" id="sku" class="form-control" readonly required>
+							<button type="button" class="btn btn-outline-secondary" onclick="generarSKU()">Generar</button>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<label class="form-label fw-bold">División</label>
+						<select name="division" class="form-select" required>
+							<option value="PGC-COMESTIBLE">PGC-COMESTIBLE</option>
+							<option value="PGC-NO COMESTIBLE">PGC-NO COMESTIBLE</option>
+						</select>
+					</div>
+				</div>
+
+				<div class="row mb-3">
+					<div class="col-md-6">
+						<label class="form-label fw-bold">Marca</label>
+						<select name="marca" class="form-select" required>
+							<option disabled selected>Seleccionar</option>
+							{% for id, nombre in marcas %}
+								<option value="{{ id }}">{{ nombre }}</option>
+							{% endfor %}
+						</select>
+					</div>
+					<div class="col-md-6">
+						<label class="form-label fw-bold">Proveedor</label>
+						<select name="proveedor" class="form-select" required>
+							<option disabled selected>Seleccionar</option>
+							{% for id, nombre in proveedores %}
+								<option value="{{ id }}">{{ nombre }}</option>
+							{% endfor %}
+						</select>
+					</div>
+				</div>
+
+				<div class="row mb-3">
+					<div class="col-md-6">
+						<label class="form-label fw-bold">Estado</label>
+						<select name="estado" class="form-select" required>
+							<option value="activo">Activo</option>
+							<option value="inactivo">Inactivo</option>
+						</select>
+					</div>
+					<div class="col-md-3">
+						<label class="form-label fw-bold">OH Disponible en la tienda</label>
+						<input name="oh_disponible" type="number" class="form-control" value="0" min="0" required>
+					</div>
+					<div class="col-md-3">
+						<label class="form-label fw-bold">Nuevo OH en Almacen</label>
+						<input name="nuevo_oh" type="number" class="form-control" value="0" min="0" required>
+					</div>
+				</div>
+            	{% if current_user.is_authenticated and current_user.rol == 'mercader' or 'administrador' %} 
+				<div class="text-end">
+					<button class="btn btn-primary fw-bold" type="submit">Registrar Producto</button>
+				</div>
+				{% endif %}
+			</form>
+		</div>
+	</div>
+
+	<!-- Tabla de productos -->
+	<div class="card">
+		<div class="card-header"><h5>Inventario Actual</h5></div>
+		<div class="card-body table-responsive">
+			<table id="tablaProductos" class="table table-bordered table-hover align-middle text-center">
+				<thead class="table-dark">
+					<tr>
+						<th>ID</th>
+						<th>Descripción</th>
+						<th>SKU</th>
+						<th>Marca</th>
+						<th>Proveedor</th>
+						<th>División</th>
+						<th>Estado</th>
+						<th>OH</th>
+						<th>Nuevo OH</th>
+						<th>Total Actual</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for p in productos %}
+					<tr>
+						<td>{{ p[0] }}</td>
+						<td>{{ p[1] }}</td>
+						<td>{{ p[2] }}</td>
+						<td>{{ p[3] }}</td>
+						<td>{{ p[4] }}</td>
+						<td>{{ p[5] }}</td>
+						<td>{{ 'Activo' if p[6] else 'Inactivo' }}</td>
+						<td>{{ p[7] }}</td>
+						<td>{{ p[8] }}</td>
+						<td>{{ p[7] + p[8] }}</td>
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- Estilos -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.bootstrap5.min.css">
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- DataTables + Bootstrap -->
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+<!-- Botones de exportación -->
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.bootstrap5.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+
+<script>
+$(document).ready(function () {
+		$('#tablaProductos').DataTable({
+			dom: '<"d-flex justify-content-start mb-3"B>t', // Solo botones y tabla
+			paging: false,  // 👈 Elimina la paginación
+			language: {
+				url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json'
+			},
+			buttons: [
+				{
+					extend: 'excelHtml5',
+					text: '<i class="bi bi-file-earmark-excel-fill"></i> Excel',
+					className: 'btn btn-success me-2 btn-sm'
+				},
+				{
+					extend: 'pdfHtml5',
+					text: '<i class="bi bi-filetype-pdf"></i> PDF',
+					className: 'btn btn-danger me-2 btn-sm',
+					orientation: 'landscape',
+					pageSize: 'A4'
+				},
+				{
+					extend: 'print',
+					text: '<i class="bi bi-printer-fill"></i> Imprimir',
+					className: 'btn btn-secondary btn-sm'
+				}
+			]
+		});
+	});
+
+	function generarSKU() {
+		const sku = Math.floor(10000000 + Math.random() * 90000000);
+		document.getElementById('sku').value = sku;
+	}
+
+	document.getElementById('validarDescripcion').addEventListener('click', function () {
+		const input = document.getElementById('descripcion');
+		const valor = input.value.trim();
+
+		if (!valor) {
+			input.classList.remove('is-valid');
+			input.classList.add('is-invalid');
+			return;
+		}
+
+		fetch(`/productos/validar_descripcion?descripcion=${encodeURIComponent(valor)}`)
+			.then(resp => resp.json())
+			.then(data => {
+				if (data.valido) {
+					input.classList.remove('is-invalid');
+					input.classList.add('is-valid');
+				} else {
+					input.classList.remove('is-valid');
+					input.classList.add('is-invalid');
+				}
+			})
+			.catch(err => {
+				console.error("Error al validar descripción:", err);
+				input.classList.remove('is-valid');
+				input.classList.add('is-invalid');
+			});
+	});
+	document.getElementById('formProducto').addEventListener('submit', function (e) {
+	const skuInput = document.getElementById('sku');
+	if (!skuInput.value.trim()) {
+		e.preventDefault(); // Detiene el envío
+		alert("Por favor, genere un SKU antes de registrar el producto.");
+		skuInput.focus();
+	}
+});
+
+</script>
+{% endblock %}

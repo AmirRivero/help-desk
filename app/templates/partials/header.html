@@ -1,0 +1,38 @@
+<nav id="sidebar" class="sidebar js-sidebar">
+  <div class="sidebar-content js-simplebar">
+    <a class="sidebar-brand" href="{{ url_for('routes.dashboard_index') }}">
+      <span class="align-middle">Help Desk El Carmen</span>
+    </a>
+
+    <ul class="sidebar-nav">
+      <li class="sidebar-header">Panel Principal</li>
+
+      <li class="sidebar-item {% if request.endpoint == 'routes.dashboard_index' %}active{% endif %}">
+        <a class="sidebar-link" href="{{ url_for('routes.dashboard_index') }}">
+          <i class="align-middle" data-feather="home"></i>
+          <span class="align-middle">Inicio</span>
+        </a>
+      </li>
+
+      {% if current_user.is_authenticated %}
+        {% if current_user.rol_id == 1 %}
+          <li class="sidebar-header">Gestión Administrativa</li>
+          <li class="sidebar-item"><a class="sidebar-link" href="#"><i class="align-middle" data-feather="users"></i> Usuarios</a></li>
+          <li class="sidebar-item"><a class="sidebar-link" href="#"><i class="align-middle" data-feather="settings"></i> Configuración</a></li>
+
+        {% elif current_user.rol_id == 2 %}
+          <li class="sidebar-header">Panel de Jefatura</li>
+          <li class="sidebar-item"><a class="sidebar-link" href="#"><i class="align-middle" data-feather="bar-chart-2"></i> Reportes</a></li>
+
+        {% elif current_user.rol_id == 3 %}
+          <li class="sidebar-header">Panel de Soporte</li>
+          <li class="sidebar-item"><a class="sidebar-link" href="#"><i class="align-middle" data-feather="tool"></i> Casos Técnicos</a></li>
+
+        {% elif current_user.rol_id == 4 %}
+          <li class="sidebar-header">Panel de Docente</li>
+          <li class="sidebar-item"><a class="sidebar-link" href="#"><i class="align-middle" data-feather="help-circle"></i> Mis Tickets</a></li>
+        {% endif %}
+      {% endif %}
+    </ul>
+  </div>
+</nav>

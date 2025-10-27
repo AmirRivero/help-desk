@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Help Desk | Colegio El Carmen</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/stylehome.css') }}">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='img/icons/icon-48x48.png') }}" />
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav class="navbar bg-white" aria-label="Barra de navegación principal">
+      <div class="nav-logo">
+        <a href="#home" class="d-inline-flex align-items-center text-decoration-none">
+          <img src="{{ url_for('static', filename='img/avatars/stock-logo.png') }}" alt="Logo Colegio El Carmen" />
+        </a>
+      </div>
+      <div class="nav-items">
+        <ul class="my-0">
+          <li><a href="#home">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+          <a href="{{ url_for('routes.iniciosession') }}">Inicia Sesión</a>
+        </ul>
+      </div>
+      <button id="hamburger-menu" class="btn btn-link d-lg-none" aria-label="Abrir menú móvil" aria-controls="mobile-menu" aria-expanded="false">&#9776;</button>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div id="mobile-menu" aria-hidden="true">
+      <div class="mobile-nav-items">
+        <ul>
+          <li><a href="#home">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+          <li><a href="{{ url_for('routes.iniciosession') }}">Inicia Sesión</a></li>
+        </ul>
+      </div>
+      <div class="mobile-nav-button">
+        <div class="anim-layer"></div>
+        <li><a href="{{ url_for('routes.iniciosession') }}">Inicia Sesión</a></li>
+      </div>
+      <button id="hamburger-cross" class="btn btn-link" aria-label="Cerrar menú móvil">&#10006;</button>
+    </div>
+
+    <main>
+      <!-- HERO -->
+      <section id="home" class="hero-section">
+        <div class="container mt-5">
+          <div class="row align-items-center">
+            <div class="col-lg-6 d-flex flex-column align-items-center align-items-lg-start">
+              <div class="hero-content">
+                <h1 class="mb-4">Mesa de Ayuda de TI — Colegio El Carmen</h1>
+                <p class="mb-5">
+                  Soporte rápido y eficaz para docentes de la institución. Registra tus incidentes o requerimientos y
+                  haz seguimiento en tiempo real hasta su solución.
+                </p>
+                <a class="button w-100 d-inline-block text-center d-lg-inline" href="{{ url_for('routes.iniciosession') }}">
+                  Inicia Sesión y crea tu ticket
+                </a>
+              </div>
+            </div>
+            <div class="col-lg-6 d-none d-lg-block">
+              <img class="img-fluid" src="{{ url_for('static', filename='img/avatars/analiticas.jpg') }}" alt="Ilustración de soporte técnico">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESO / SERVICIOS -->
+      <section id="servicios" class="working-process my-5">
+        <div class="container">
+          <div class="row">
+            <div class="row d-flex flex-nowrap flex-row">
+              <div class="heading d-block text-center text-lg-start d-lg-flex align-items-lg-center mb-5">
+                <h2 class="mb-0 d-inline-block mb-4 mb-lg-0">¿Cómo te ayudamos?</h2>
+                <p class="ps-4 mb-0">Flujo de atención de TI para docentes</p>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="accordion mt-2 mt-lg-5" id="accordionHelpdesk">
+              <!-- 01 Registro -->
+              <div class="accordion-item mb-4">
+                <h2 class="accordion-header" id="h1">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#c1" aria-expanded="true" aria-controls="c1">
+                    <span class="accordian-numbers">01</span> Registro de Ticket
+                  </button>
+                </h2>
+                <div id="c1" class="accordion-collapse collapse show" aria-labelledby="h1" data-bs-parent="#accordionHelpdesk">
+                  <div class="accordion-body">
+                    Ingresa con tu correo institucional y describe tu incidencia (por ejemplo: “no tengo acceso a correo”) o requerimiento (por ejemplo: “instalación de software”).
+                  </div>
+                </div>
+              </div>
+              <!-- 02 Clasificación -->
+              <div class="accordion-item mb-4">
+                <h2 class="accordion-header" id="h2">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c2" aria-expanded="false" aria-controls="c2">
+                    <span class="accordian-numbers">02</span> Clasificación y Prioridad
+                  </button>
+                </h2>
+                <div id="c2" class="accordion-collapse collapse" aria-labelledby="h2" data-bs-parent="#accordionHelpdesk">
+                  <div class="accordion-body">
+                    Priorizamos según urgencia e impacto (clase, evaluación, plataforma crítica) y asignamos la cola de atención correspondiente (Nivel 1 o Nivel 2).
+                  </div>
+                </div>
+              </div>
+              <!-- 03 Asignación -->
+              <div class="accordion-item mb-4">
+                <h2 class="accordion-header" id="h3">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c3" aria-expanded="false" aria-controls="c3">
+                    <span class="accordian-numbers">03</span> Asignación de Agente
+                  </button>
+                </h2>
+                <div id="c3" class="accordion-collapse collapse" aria-labelledby="h3" data-bs-parent="#accordionHelpdesk">
+                  <div class="accordion-body">
+                    Un especialista de TI toma el caso y se comunica contigo por el canal que elijas (correo o teléfono) para validar detalles y avanzar con la solución.
+                  </div>
+                </div>
+              </div>
+              <!-- 04 Atención -->
+              <div class="accordion-item mb-4">
+                <h2 class="accordion-header" id="h4">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c4" aria-expanded="false" aria-controls="c4">
+                    <span class="accordian-numbers">04</span> Resolución y Seguimiento
+                  </button>
+                </h2>
+                <div id="c4" class="accordion-collapse collapse" aria-labelledby="h4" data-bs-parent="#accordionHelpdesk">
+                  <div class="accordion-body">
+                    Realizamos el diagnóstico, aplicamos la solución y dejamos evidencia. Puedes revisar el estado del ticket y el historial en cualquier momento.
+                  </div>
+                </div>
+              </div>
+              <!-- 05 Escalamiento -->
+              <div class="accordion-item mb-4">
+                <h2 class="accordion-header" id="h5">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c5" aria-expanded="false" aria-controls="c5">
+                    <span class="accordian-numbers">05</span> Escalamiento (si aplica)
+                  </button>
+                </h2>
+                <div id="c5" class="accordion-collapse collapse" aria-labelledby="h5" data-bs-parent="#accordionHelpdesk">
+                  <div class="accordion-body">
+                    Si se requiere, escalamos a Nivel 2 o a proveedores externos (plataforma académica, conectividad, hardware) manteniéndote informado.
+                  </div>
+                </div>
+              </div>
+              <!-- 06 Cierre -->
+              <div class="accordion-item mb-4">
+                <h2 class="accordion-header" id="h6">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c6" aria-expanded="false" aria-controls="c6">
+                    <span class="accordian-numbers">06</span> Cierre y Satisfacción
+                  </button>
+                </h2>
+                <div id="c6" class="accordion-collapse collapse" aria-labelledby="h6" data-bs-parent="#accordionHelpdesk">
+                  <div class="accordion-body">
+                    Confirmamos la solución contigo y registramos tu nivel de satisfacción para mejorar continuamente la atención.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTA secundaria -->
+          <div class="row mt-5">
+            <div class="col text-center">
+              <a class="btn btn-primary px-4 py-2" href="{{ url_for('routes.iniciosession') }}">
+                <i class="fa-solid fa-ticket me-2"></i> Crear un ticket ahora
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="contacto">
+      <div class="container">
+        <div class="row p-5">
+          <div class="col-lg-12">
+            <div class="row">
+            </div>
+            <div class="row pb-4 pt-3 py-lg-5 footer-info text-center text-lg-start">
+              <div class="col-lg-6">
+                <h2 class="footer-heading px-2">Contáctanos</h2>
+                <p class="text-white mb-1">
+                  Email:
+                  <a class="text-white text-decoration-none" href="mailto:helpdesk@elcarmen.edu.pe">helpdesk@elcarmen.edu.pe</a>
+                </p>
+                <p class="text-white mb-1">
+                  Teléfono: <a class="text-white text-decoration-none" href="tel:+5101000000">+51 01 000 0000</a>
+                </p>
+                <p class="text-white">Horario de atención: L–V 8:00–18:00</p>
+              </div>
+              <div class="col-lg-6">
+                <div class="row subscription">
+                  <div class="col-lg-6">
+                    <input class="form-control" placeholder="Tu correo institucional" type="email" aria-label="Correo para contacto">
+                  </div>
+                  <div class="col-lg-6 mt-3 mt-lg-0">
+                    <input class="form-control" type="submit" value="Escríbenos al correo">
+                  </div>
+                </div>
+              </div>
+              <div class="social-icons d-block d-lg-none pt-5">
+                <ul class="ps-0 d-flex justify-content-center">
+                  <li class="list-unstyled">
+                    <a href="#" aria-label="Facebook">
+                      <i class="fa-brands text-dark fa-facebook-f"></i>
+                    </a>
+                  </li>
+                  <li class="list-unstyled ps-3">
+                    <a href="#" aria-label="LinkedIn">
+                      <i class="fa-brands text-dark fa-linkedin-in"></i>
+                    </a>
+                  </li>
+                  <li class="list-unstyled ps-3">
+                    <a href="#" aria-label="Twitter/X">
+                      <i class="fa-brands text-dark fa-twitter"></i>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="row pt-5">
+              <div class="col-lg-12 d-flex flex-column flex-lg-row">
+                <p class="text-white mb-0 text-center text-lg-start mb-3 mb-lg-0">
+                  © 2025 Colegio El Carmen — Mesa de Ayuda TI. Todos los derechos reservados.
+                </p>
+                <!-- <a class="text-white ps-4 text-center text-lg-start" href="#">Política de Privacidad</a> -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>

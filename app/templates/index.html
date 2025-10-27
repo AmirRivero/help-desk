@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container-fluid p-0">
+  <h1 class="h3 mb-3">
+    <strong>Panel de la Mesa de Ayuda</strong> - Colegio El Carmen
+  </h1>
+
+  {% if not current_user.is_authenticated %}
+    <div class="alert alert-warning mt-3">
+      Debes iniciar sesión para acceder al sistema.
+    </div>
+  {% else %}
+    {% if current_user.rol_id == 1 %}
+      {% include "dashboards/admin_dashboard.html" %}
+    {% elif current_user.rol_id == 2 %}
+      {% include "dashboards/jefatura_dashboard.html" %}
+    {% elif current_user.rol_id == 3 %}
+      {% include "dashboards/soporte_dashboard.html" %}
+    {% elif current_user.rol_id == 4 %}
+      {% include "dashboards/docente_dashboard.html" %}
+    {% else %}
+      <div class="alert alert-info mt-3">
+        Tu perfil no tiene un panel asignado.
+      </div>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

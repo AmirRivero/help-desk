@@ -1,0 +1,115 @@
+{% extends "layaout.html" %}
+
+{% block content %}
+<div class="container-fluid">
+	<h1 class="h3 mb-4">
+		<i class="bi bi-clipboard-data me-2"></i>Gestión de Pedidos
+	</h1>
+
+	<div class="card shadow-sm">
+		<div class="card-header">
+			<h5 class="mb-0"><i class="bi bi-list-ul me-2"></i>Listado de pedidos con nivel de stock</h5>
+		</div>
+
+		<div class="table-responsive">
+			<table id="tablaPedidos"  class="table table-bordered table-hover align-middle text-center">
+				<thead class="table-light">
+					<tr>
+						<th>#</th>
+						<th>Supervisor</th>
+						<th>Producto</th>
+						<th>Fecha</th>
+						<th class="text-center">Cantidad</th>
+						<th class="text-center">Stock Total</th>
+						<th>Estado</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for p in pedidos %}
+					<tr>
+						<td>{{ loop.index }}</td>
+						<td>{{ p.supervisor }}</td>
+						<td>{{ p.producto }}</td>
+						<td>
+							{{ p.fecha.strftime('%d/%m/%Y') if p.fecha.__class__.__name__ != 'str' else p.fecha }}
+						</td>
+						<td class="text-center">{{ p.cantidad }}</td>
+						<td class="text-center">{{ p.stock_total }}</td>
+						<td>
+							<span class="badge bg-{{ p.color }}">
+								{% if p.estado == 'Quiebre' %}
+									<i class="bi bi-x-octagon me-1"></i>
+								{% elif p.estado == 'Pre-quiebre' %}
+									<i class="bi bi-exclamation-triangle me-1"></i>
+								{% elif p.estado == 'Bajo' %}
+									<i class="bi bi-arrow-down-short me-1"></i>
+								{% elif p.estado == 'Suficiente' %}
+									<i class="bi bi-check-circle me-1"></i>
+								{% endif %}
+								{{ p.estado }}
+							</span>
+						</td>
+					</tr>
+					{% else %}
+					<tr>
+						<td colspan="7" class="text-center text-muted">No hay pedidos registrados.</td>
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+<!-- Estilos -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.bootstrap5.min.css">
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- DataTables + Bootstrap -->
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+<!-- Botones de exportación -->
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.bootstrap5.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+
+<script>
+	
+$(document).ready(function () {
+		$('#tablaPedidos').DataTable({
+			dom: '<"d-flex justify-content-start mb-3"B>t', // Solo botones y tabla
+			paging: false,  // 👈 Elimina la paginación
+			language: {
+				url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json'
+			},
+			buttons: [
+				{
+					extend: 'excelHtml5',
+					text: '<i class="bi bi-file-earmark-excel-fill"></i> Excel',
+					className: 'btn btn-success me-2 btn-sm'
+				},
+				{
+					extend: 'pdfHtml5',
+					text: '<i class="bi bi-filetype-pdf"></i> PDF',
+					className: 'btn btn-danger me-2 btn-sm',
+					orientation: 'landscape',
+					pageSize: 'A4'
+				},
+				{
+					extend: 'print',
+					text: '<i class="bi bi-printer-fill"></i> Imprimir',
+					className: 'btn btn-secondary btn-sm'
+				}
+			]
+		});
+	});
+
+</script>
+{% endblock %}

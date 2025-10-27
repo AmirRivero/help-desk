@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Inicio de sesión de la Mesa de Ayuda de TI del Colegio El Carmen">
+  <meta name="author" content="Help Desk El Carmen">
+  <meta name="keywords" content="help desk, ti, soporte, docentes, colegio el carmen, mesa de ayuda">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link rel="shortcut icon" href="{{ url_for('static', filename='img/icons/icon-48x48.png') }}" />
+
+  <link rel="canonical" href="https://demo-basic.adminkit.io/pages-sign-in.html" />
+
+  <title>Inicio de Sesión | Help Desk El Carmen</title>
+
+  <link href="{{ url_for('static', filename='css/app.css') }}" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+  <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.bootstrap5.min.css">
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <!-- DataTables + Bootstrap -->
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+  <!-- Botones de exportación -->
+  <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.bootstrap5.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+</head>
+
+<body>
+  <main class="d-flex w-100">
+    <div class="container d-flex flex-column">
+      <div class="row vh-100">
+        <div class="col-sm-10 col-md-8 col-lg-6 col-xl-5 mx-auto d-table h-100">
+          <div class="d-table-cell align-middle">
+
+            <div class="text-center mt-4">
+              <h1 class="h2">Bienvenido(a)</h1>
+              <p class="lead">
+                Inicia sesión para acceder a la Mesa de Ayuda de TI <strong>Colegio El Carmen</strong>.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-body">
+                <div class="m-sm-3">
+                  <form id="loginForm" method="POST" action="{{ url_for('routes.iniciosession') }}">
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                      {% if messages %}
+                        {% for category, message in messages %}
+                          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                          </div>
+                        {% endfor %}
+                      {% endif %}
+                    {% endwith %}
+
+                    <div class="mb-3">
+                      <label class="form-label" for="emailInput">Correo institucional</label>
+                      <input class="form-control form-control-lg" type="email" name="email" id="emailInput"
+                             placeholder="correo@elcarmen.edu.pe" required />
+                        <div class="valid-feedback" id="emailValidFeedback">
+                        Correo válido del dominio <strong>@elcarmen.edu.pe</strong>
+                        </div>
+                        <div class="invalid-feedback" id="emailInvalidFeedback">
+                            El correo debe ser de dominio <strong>@elcarmen.edu.pe</strong>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="passwordInput" class="form-label">Contraseña</label>
+                      <div class="input-group">
+                        <input class="form-control form-control-lg" type="password" name="password" id="passwordInput"
+                               placeholder="Ingresa tu contraseña" required />
+                        <button class="btn btn-outline-secondary" type="button" id="togglePassword" aria-label="Mostrar/ocultar contraseña">
+                          <i class="bi bi-eye"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <div class="form-check align-items-center">
+                        <input id="customControlInline" type="checkbox" class="form-check-input" value="remember-me" name="remember-me" checked>
+                        <label class="form-check-label text-small" for="customControlInline">Recuérdame</label>
+                      </div>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-3">
+                      <button type="submit" class="btn btn-lg btn-primary" id="loginButton">Iniciar Sesión</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-center mb-3">
+              ¿No tienes acceso? Solicita a TI la creación de tus credenciales institucionales.
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+          crossorigin="anonymous"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+  <script>
+
+    setTimeout(() => {
+        const alerts = document.querySelectorAll('.alert');
+        alerts.forEach(alert => {
+        bootstrap.Alert.getOrCreateInstance(alert).close();
+        });
+    }, 2000);
+
+    const emailInput = document.getElementById('emailInput');
+    const passwordInput = document.getElementById('passwordInput');
+    const emailInvalidFeedback = document.getElementById('emailInvalidFeedback');
+    const loginButton = document.getElementById('loginButton');
+    const togglePasswordButton = document.getElementById('togglePassword');
+
+    // Dominio institucional del Colegio El Carmen
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@elcarmen\.edu\.pe$/;
+
+    function validateEmail() {
+    const email = emailInput.value.trim();
+    const emailValidFeedback = document.getElementById('emailValidFeedback');
+
+    if (email === '') {
+        emailInput.classList.remove('is-valid', 'is-invalid');
+        emailInvalidFeedback.style.display = 'none';
+        emailValidFeedback.style.display = 'none';
+        return false;
+    }
+
+    if (email.includes('@')) {
+        if (emailRegex.test(email)) {
+        emailInput.classList.remove('is-invalid');
+        emailInput.classList.add('is-valid');
+        emailInvalidFeedback.style.display = 'none';
+        emailValidFeedback.style.display = 'block';
+        return true;
+        } else {
+        emailInput.classList.remove('is-valid');
+        emailInput.classList.add('is-invalid');
+        emailInvalidFeedback.style.display = 'block';
+        emailValidFeedback.style.display = 'none';
+        return false;
+        }
+        } else {
+            emailInput.classList.remove('is-valid', 'is-invalid');
+            emailInvalidFeedback.style.display = 'none';
+            emailValidFeedback.style.display = 'none';
+            return false;
+        }
+    }
+
+    function validatePassword() {
+      const password = passwordInput.value.trim();
+
+      if (password === '') {
+        passwordInput.classList.remove('is-valid', 'is-invalid');
+        return false;
+      }
+
+      if (password.length > 0) {
+        passwordInput.classList.add('is-valid');
+        passwordInput.classList.remove('is-invalid');
+        return true;
+      } else {
+        passwordInput.classList.remove('is-valid');
+        passwordInput.classList.add('is-invalid');
+        return false;
+      }
+    }
+
+    function updateLoginButtonState() {
+      const isEmailValid = validateEmail();
+      const isPasswordValid = validatePassword();
+      if (isEmailValid && isPasswordValid) {
+        loginButton.removeAttribute('disabled');
+      } else {
+        loginButton.setAttribute('disabled', 'disabled');
+      }
+    }
+
+    togglePasswordButton.addEventListener('click', function () {
+      const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+      passwordInput.setAttribute('type', type);
+      const icon = this.querySelector('i');
+      icon.classList.toggle('bi-eye');
+      icon.classList.toggle('bi-eye-slash');
+    });
+
+    emailInput.addEventListener('input', () => {
+      validateEmail();
+      updateLoginButtonState();
+    });
+
+    passwordInput.addEventListener('input', () => {
+      validatePassword();
+      updateLoginButtonState();
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateLoginButtonState();
+    });
+  </script>
+</body>
+</html>

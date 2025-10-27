@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Sistema de Mesa de Ayuda UTP">
+    <meta name="author" content="HelpDesk">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="{{ url_for('static', filename='img/icons/icon-48x48.png') }}" />
+
+    <!-- Título -->
+    <title>{% block title %}Sistema de Mesa de Ayuda{% endblock %}</title>
+
+    <!-- CSS principal -->
+    <link href="{{ url_for('static', filename='css/app.css') }}?v=1.0" rel="stylesheet">
+
+    <!-- Fuente Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="wrapper">
+        {% include 'partials/header.html' %}
+        
+        <div class="main">
+            {% include 'partials/navbar.html' %}
+            
+            <main class="content">
+                {% block content %}{% endblock %}
+            </main>
+
+            {% include 'partials/footer.html' %}
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>
