@@ -3,6 +3,7 @@
 ## Requisitos
 
 - Python 3.13
+- PostgreSQL 18.0
 - pip (gestor de paquetes de Python)
 
 ## Instalación
